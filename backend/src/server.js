@@ -8,13 +8,14 @@ const app = require('./app');
 const connectDB = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
+const HOST = '0.0.0.0';
 let server;
 
 const startServer = async () => {
   await connectDB();
-  server = app.listen(PORT, () => {
-    console.log(`🌾 Sisters Choice Laddus Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-    console.log(`📍 Health Check: http://localhost:${PORT}/api/v1/health`);
+  server = app.listen(PORT, HOST, () => {
+    console.log(`🌾 Sisters Choice Laddus Server running in ${process.env.NODE_ENV || 'development'} mode on ${HOST}:${PORT}`);
+    console.log(`📍 Health Check: http://${HOST}:${PORT}/api/v1/health`);
   });
 };
 
