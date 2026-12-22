@@ -81,6 +81,12 @@ export default function CheckoutPage() {
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
 
+    if (!isAuthenticated) {
+      toast.error('Login required to place your order. Please sign in or create an account.');
+      navigate('/login?redirect=%2Fcheckout');
+      return;
+    }
+
     if (!shippingAddress.fullName || !shippingAddress.phone || !shippingAddress.street || !shippingAddress.pincode) {
       toast.error('Please fill in all required shipping address fields');
       return;
