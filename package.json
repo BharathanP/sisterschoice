@@ -1,0 +1,17 @@
+{
+  "name": "sisters-choice-laddus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sisters Choice Laddus - Natural millet laddus & natural rice e-commerce platform",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "server": "npm run dev --prefix backend",
+    "client": "npm run dev --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
